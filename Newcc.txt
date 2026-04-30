@@ -1,0 +1,155 @@
+#EXP2
+
+#include <stdio.h>
+
+int main()
+{
+    int x[10], h[10], y[20];
+    int i, j, k;
+    int xlen, hlen, ylen;
+
+    // Input lengths
+    printf("Enter the input sequence length: ");
+    scanf("%d", &xlen);
+
+    printf("Enter the impulse sequence length: ");
+    scanf("%d", &hlen);
+
+    // Output length
+    ylen = xlen + hlen - 1;
+
+    // Input sequences
+    printf("Enter the input sequence elements:\n");
+    for (i = 0; i < xlen; i++)
+    {
+        printf("x[%d] = ", i);
+        scanf("%d", &x[i]);
+    }
+
+    printf("Enter the impulse sequence elements:\n");
+    for (i = 0; i < hlen; i++)
+    {
+        printf("h[%d] = ", i);
+        scanf("%d", &h[i]);
+    }
+
+    // Initialize output
+    for (i = 0; i < ylen; i++)
+    {
+        y[i] = 0;
+    }
+
+    // Linear Convolution
+    for (k = 0; k < ylen; k++)
+    {
+        for (j = 0; j < hlen; j++)
+        {
+            if ((k - j) >= 0 && (k - j) < xlen)
+            {
+                y[k] += x[k - j] * h[j];
+            }
+        }
+    }
+
+    // Output result
+    printf("\nOutput sequence elements:\n");
+    for (i = 0; i < ylen; i++)
+    {
+        printf("y[%d] = %d\n", i, y[i]);
+    }
+
+    return 0;
+}
+
+
+#EXP3
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j, n;
+    int xlen, hlen, ylen;
+
+    float x[10], h[10], y[10];
+
+    printf("Enter the input sequence length: ");
+    scanf("%d", &xlen);
+
+    printf("Enter the impulse sequence length: ");
+    scanf("%d", &hlen);
+
+    // For circular convolution, both lengths must be same
+    ylen = xlen;
+
+    printf("Enter the input sequence elements:\n");
+    for (i = 0; i < xlen; i++)
+    {
+        printf("x[%d] = ", i);
+        scanf("%f", &x[i]);
+    }
+
+    printf("Enter the impulse sequence elements:\n");
+    for (i = 0; i < hlen; i++)
+    {
+        printf("h[%d] = ", i);
+        scanf("%f", &h[i]);
+    }
+
+    // Circular convolution
+    for (n = 0; n < ylen; n++)
+    {
+        y[n] = 0;
+        for (j = 0; j < ylen; j++)
+        {
+            int index = (n - j) % ylen;
+            if (index < 0)
+                index += ylen;
+
+            y[n] += x[j] * h[index];
+        }
+    }
+
+    printf("\nOutput sequence:\n");
+    for (i = 0; i < ylen; i++)
+    {
+        printf("y[%d] = %.2f\n", i, y[i]);
+    }
+
+    return 0;
+
+}
+
+
+#EXP4
+
+
+#include<stdio.h> 
+#include<math.h> 
+int main() 
+{ 
+int N,k,n; 
+static float x[100],x_real[100],x_Imag[100]; 
+printf("enter the no of samples in the sequence x(n)="); 
+scanf("%d",&N); 
+printf("\nEnter the sequence x[n]:\n"); 
+for(n=0;n<N;n++) 
+{ 
+printf("x(%d)=",n); 
+scanf("%f",&x[n]); 
+} 
+for(k=0;k<N;k++) 
+{ 
+x_real[k]=x_Imag[k]=0.0; 
+for(n=0;n<N;n++) 
+{ 
+x_real[k]=x_real[k]+x[n]*cos((2*3.1416*k*n)/N); 
+x_Imag[k]=x_Imag[k]-x[n]*sin((2*3.1416*k*n)/N); 
+} 
+}
+for(k=0;k<N;k++) 
+printf("x(%d)=\t%f\t+%fi\n",k, x_real[k], x_Imag[k]); 
+return(0); 
+}
+
+
